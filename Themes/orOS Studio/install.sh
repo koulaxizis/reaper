@@ -1,5 +1,5 @@
 #!/bin/sh
-# orOS Studio theme for REAPER 2.2.0 - installer for macOS and Linux (copies files only, needs no sudo)
+# orOS Studio theme for REAPER 2.3.0 - installer for macOS and Linux (copies files only, needs no sudo)
 # Usage: sh install.sh                                   (default REAPER resource folder)
 #        sh install.sh "/path/to/REAPER resource folder"  (portable REAPER)
 set -e

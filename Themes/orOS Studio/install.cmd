@@ -1,5 +1,5 @@
 @echo off
-rem orOS Studio theme for REAPER 2.2.0 - installer (copies files only, needs no admin rights)
+rem orOS Studio theme for REAPER 2.3.0 - installer (copies files only, needs no admin rights)
 rem Copies the theme to %APPDATA%\REAPER\ColorThemes and the actions to %APPDATA%\REAPER\Scripts\orOS Studio.
 setlocal
 set "HERE=%~dp0"

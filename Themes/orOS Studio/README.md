@@ -1,6 +1,6 @@
 # orOS Studio theme for REAPER
 
-**Version 2.2.0 · 2026-12-07 · REAPER 7 (tested on 7.86, Windows; macOS and Linux use the same theme files)**
+**Version 2.3.0 · 2026-12-07 · REAPER 7 (tested on 7.86, Windows; macOS and Linux use the same theme files)**
 
 This theme gives REAPER the look of **orOS Studio**, the DAW in [orOS](https://useoros.online). It is built on REAPER's own Default 7.0 theme, so it stays as stable and complete as Default 7. The changes are the colours, the controls and the layouts of orOS Studio.
 
@@ -37,6 +37,17 @@ This theme gives REAPER the look of **orOS Studio**, the DAW in [orOS](https://u
 - Strips are 84 px wide.
 - From top to bottom: pan, then M S R, then the fader with its meter, then FX IO A, then the name and number.
 - A colour strip runs along the foot of each strip.
+
+**MIDI editor (piano roll)**
+- Keys like Studio's piano roll: white `#ededed` and black `#26262a`, with grey separators and C labels.
+- Rows shaded like Studio: natural notes on the background, sharps a step lighter.
+- Faint white grid: bar lines clearest, then beats, then the grid steps.
+- Ruler and left panel in Studio's panel grey.
+- To match Studio fully, two editor settings (not part of a theme): *View › Piano roll notes › Show note names on notes* (Alt+0) puts the note name on each note, and *Color: Track* at the bottom colours notes by track.
+
+**Windows and dialogs**
+- FX chain, Media Explorer and other lists are dark, with blue selection.
+- Dialogs (routing, preferences, render) stay light, as in Default 6 and 7: on Windows REAPER cannot recolour their native labels, so a dark dialog would show black labels on a dark background.
 
 **Master**
 - The master has its own Studio strip in the mixer and its own Studio panel among the tracks.
@@ -143,6 +154,7 @@ The build needs Python 3.10+, Pillow, NumPy and `rsvg-convert` (librsvg). Button
 
 ## Changelog
 
+- **2.3.0 (2026-12-07):** MIDI editor like Studio's piano roll: keys, row shading, faint white grid, panel-grey ruler. Resize grips in the accent colour. Dialogs checked: they stay light (see *Windows and dialogs*).
 - **2.2.0 (2026-12-07):** from the first test on a real project (all other steps passed, no dropouts).
   - Meters in Studio's colours.
   - New action *restore track heights*, because Ctrl+Z does not undo track heights.
