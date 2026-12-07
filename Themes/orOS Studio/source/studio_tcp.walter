@@ -1,5 +1,6 @@
 
-;-- orOS STUDIO: track panel in orOS Studio's layout (orOS Studio 2.0.0, 2026-12-07) --
+;-- orOS STUDIO: track panel in orOS Studio's layout (orOS Studio 2.1.0, 2026-12-07) --
+; A row shows only when the track is tall enough for all of it (row 2 needs 54, row 3 needs 80 units).
 ; Row 1: colour strip, index, name, meter at the right edge.
 ; Row 2: M S R FX A.   Row 3: volume fader across, pan knob at the right.
 ; Below 56 px the fader row hides, below 32 px the button row.
@@ -8,8 +9,8 @@ macro drawStudioTcp Scale
 clear tcp.*
 set Scale                    [Scale Scale Scale Scale Scale Scale Scale Scale]
 set tcp.size                 * Scale [300 100 40]
-set sRow2                    * Scale 32
-set sRow3                    * Scale 56
+set sRow2                    * Scale 54
+set sRow3                    * Scale 80
 set sNameW                   - w * Scale 48
 set sVolW                    - w * Scale 70
 set sPanX                    - w * Scale 40
@@ -55,7 +56,7 @@ macro drawStudioMasterTcp Scale
 clear master.tcp.*
 set Scale                    [Scale Scale Scale Scale Scale Scale Scale Scale]
 set master.tcp.size          * Scale [300 100 40]
-set smRow2                   * Scale 32
+set smRow2                   * Scale 54
 set smVolW                   - w * Scale 70
 set smPanX                   - w * Scale 40
 set smMeterX                 - w * Scale 12

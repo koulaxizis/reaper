@@ -1,6 +1,6 @@
 # orOS Studio theme for REAPER
 
-**Version 2.0.1 · 2026-12-07 · REAPER 7 (tested on 7.86, Windows; macOS and Linux use the same theme files)**
+**Version 2.1.0 · 2026-12-07 · REAPER 7 (tested on 7.86, Windows; macOS and Linux use the same theme files)**
 
 This theme gives REAPER the look of **orOS Studio**, the DAW in [orOS](https://useoros.online). It is built on REAPER's own Default 7.0 theme, so it stays as stable and complete as Default 7. The changes are the colours, the controls and the layouts of orOS Studio.
 
@@ -19,6 +19,7 @@ This theme gives REAPER the look of **orOS Studio**, the DAW in [orOS](https://u
 - A for automation: outlined in read mode, amber in touch or latch, red in write.
 - IO for routing, and a power icon for FX on and off.
 - Thin, round faders, flat knobs with a white pointer, and Studio transport icons.
+- Main toolbar: every icon redrawn as an orOS Studio button, with Studio's line icons, a dark rounded button and a blue «on» state. This includes the razor and marquee buttons.
 
 **Contrast**
 - Measured with the WCAG formula.
@@ -46,7 +47,7 @@ This theme gives REAPER the look of **orOS Studio**, the DAW in [orOS](https://u
 - On narrow windows the time moves next to the buttons and the selection hides.
 
 **Scaling and other layouts**
-- Every Studio layout also has a 150% and a 200% version for HiDPI screens.
+- Every Studio layout also has a 150% and a 200% version for HiDPI screens. REAPER switches to them by itself under Preferences › General › Advanced UI/system tweaks › Scale UI elements; tested at 150% and 200%.
 - Default 7's layouts A, B and C stay available for tracks and the mixer.
 - To pick one, right-click the track panel or mixer, then Layout.
 - The master and the transport always use the Studio layout.
@@ -95,7 +96,7 @@ Both actions work on the selected tracks. With no tracks selected, they work on 
 
 | Action | What it does |
 |---|---|
-| **orOS Studio - colour tracks** | Gives tracks orOS Studio's eight track colours in turn (`#e06c75 #ecc75f #87cf3e #4fc4cf #6d4aff #e09ecf #f28c5a #9aa4b0`) and Studio's track height (84 px). Tracks inside a folder take the folder's colour. Items then take the track colour, as clips do in Studio. |
+| **orOS Studio - colour tracks** | Gives tracks orOS Studio's eight track colours in turn (`#e06c75 #ecc75f #87cf3e #4fc4cf #6d4aff #e09ecf #f28c5a #9aa4b0`) and Studio's track height (84 px, multiplied by REAPER's UI scale). Tracks inside a folder take the folder's colour. Items then take the track colour, as clips do in Studio. |
 | **orOS Studio - Studio layout on tracks** | Clears the layout a project saved for its tracks, so they follow the theme's default «Studio» layout. Use it on old projects whose tracks were set to layout A, B or C. |
 
 ## Notes on older projects
@@ -119,11 +120,12 @@ The `source` folder holds everything needed to rebuild the theme from REAPER's o
 python3 source/build_theme.py "<REAPER>/ColorThemes/Default_7.0.ReaperThemeZip" "orOS Studio.ReaperThemeZip"
 ```
 
-The build needs Python 3.10+, Pillow and NumPy. Button labels use Inter ExtraBold (SIL OFL), or DejaVu Sans Bold when Inter is missing. Both font paths are set at the top of `studio_art.py`.
+The build needs Python 3.10+, Pillow, NumPy and `rsvg-convert` (librsvg). Button labels use Inter ExtraBold (SIL OFL), or DejaVu Sans Bold when Inter is missing. Both font paths are set at the top of `studio_art.py`.
 
 | File | Contents |
 |---|---|
 | `build_theme.py` | Copies Default 7, sets the palette, injects the layouts and writes the zip |
+| `studio_toolbar.py` | Redraws the main toolbar icons as Studio buttons (needs `rsvg-convert`) |
 | `studio_art.py` | Redraws buttons, faders, knobs, badges and transport icons, keeping WALTER's layout pixels |
 | `studio_tcp.walter` | Track panel and master track panel |
 | `studio_mcp.walter` | Mixer strip and master strip |
@@ -139,6 +141,11 @@ The build needs Python 3.10+, Pillow and NumPy. Button labels use Inter ExtraBol
 
 ## Changelog
 
+- **2.1.0 (2026-12-07):**
+  - Main toolbar icons as orOS Studio buttons.
+  - Fixed: at 150% and 200%, REAPER switched to Default's A layout; the Studio layouts now apply at every scale.
+  - Track panel rows show only when they fit whole.
+  - *Colour tracks* scales the track height with REAPER's UI scale.
 - **2.0.1 (2026-12-07):** `install.sh` for macOS and Linux; README notes on the master and transport layouts. The theme file is unchanged.
 - **2.0.0 (2026-12-07):**
   - Renamed from «NULL Studio» to «orOS Studio».

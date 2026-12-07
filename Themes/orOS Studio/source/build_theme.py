@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""orOS Studio theme for REAPER 2.0.0 (2026-12-07): the look of orOS Studio, built on REAPER's Default 7.0 theme.
+"""orOS Studio theme for REAPER 2.1.0 (2026-12-07): the look of orOS Studio, built on REAPER's Default 7.0 theme.
 Usage: python3 build_theme.py <Default_7.0.ReaperThemeZip> <out.ReaperThemeZip>
 Copies the Default 7.0 theme (Cockos, LGPL v2 or later), sets orOS Studio's palette (.ReaperTheme colours and the
 colour defaults of rtconfig's define_parameter lines), redraws buttons, faders, knobs and badges (studio_art.py) and
 adds Studio layouts for the track panel, mixer, master and transport (studio_*.walter). Default 7's layouts A/B/C stay.
 
 Changelog
+  2.1.0 (2026-12-07) Main toolbar icons as orOS Studio buttons (studio_toolbar.py): Studio's line icons, dark
+        button with border, blue «on» state; 43 images at 100/150/200 %.
+        Fix: at 150 % and 200 % REAPER switched tracks, mixer and master to Default's A layout (layout_dpi_translate);
+        the default and «Studio» now translate to 150%_Studio / 200%_Studio, and the master has Studio layouts too. Track panel rows show only when they fit whole.
   2.0.0 (2026-12-07) Renamed «NULL Studio» → «orOS Studio» (theme, image folder, scripts); Studio transport
         layout (studio_trans.walter): buttons left, time centred in a dark box, tempo/signature/rate right.
   1.5.2 (2026-12-07) Master strip and master track panel in the Studio layout; mixer strips 84 px so names fit;
@@ -120,13 +124,28 @@ for macro, call in (("drawMasterMcp", "drawStudioMasterMcp"), ("drawMasterTcp", 
         txt = txt.replace(a, f"{call} {sc}" + eol + "endLayout", 1)
     a = f"{macro} 1" + eol + 'Layout "A"'
     assert txt.count(a) == 1, a
-    txt = txt.replace(a, f"{call} 1" + eol + 'Layout "A"', 1)
+    mlay = eol.join(['Layout "Studio"', f"{call} 1", "endLayout", "", 'Layout "150%_Studio" "150"', f"{call} 1.5",
+                     "endLayout", "", 'Layout "200%_Studio" "200"', f"{call} 2", "endLayout", "", ""])
+    txt = txt.replace(a, f"{call} 1" + eol + mlay + 'Layout "A"', 1)
 studio_trans = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "studio_trans.walter"), encoding="utf-8").read()
 anchor = "drawTrans 1" + eol + 'Layout "A"'
 assert txt.count(anchor) == 1, "transport anchor"
 layouts = eol.join(['Layout "Studio"', "drawStudioTrans 1", "endLayout", "", 'Layout "150%_Studio" "150"',
                     "drawStudioTrans 1.5", "endLayout", "", 'Layout "200%_Studio" "200"', "drawStudioTrans 2", "endLayout", "", ""])
 txt = txt.replace(anchor, studio_trans.replace("\n", eol) + eol + "drawStudioTrans 1" + eol + layouts + 'Layout "A"', 1)
+# HiDPI: with no layout chosen REAPER translates '' to 150%_A / 200%_A; send it (and «Studio») to the Studio layouts.
+for a, b in (("'' \t\t\t1.34 \t'150%_A'", "'' \t\t\t1.34 \t'150%_Studio'"),
+             ("'' \t\t\t1.74 \t'200%_A'", "'' \t\t\t1.74 \t'200%_Studio'")):
+    a2, b2 = "layout_dpi_translate \t" + a, "layout_dpi_translate \t" + b
+    assert txt.count(a2) == 1, a2
+    txt = txt.replace(a2, b2, 1)
+studio_dpi = eol.join(["", "; -- orOS Studio layouts", "layout_dpi_translate \t'Studio' \t1.34 \t'150%_Studio'",
+                       "layout_dpi_translate \t'150%_Studio' \t1.34 \t'200%_Studio'",
+                       "layout_dpi_translate \t'Studio' \t1.74 \t'200%_Studio'",
+                       "layout_dpi_translate \t'150%_Studio' \t1.74 \t'200%_Studio'", ""])
+anchor = "; -- no layout chosen, dpi_translate as A"
+assert txt.count(anchor) == 1, anchor
+txt = txt.replace(anchor, studio_dpi + eol + "; -- no layout chosen: Studio (orOS Studio theme)", 1)
 txt = txt.replace("; LICENSE: LGPL v2 or later", "; Modified for «orOS Studio» (palette, images, Studio layouts), 2026-12-07.\n; LICENSE: LGPL v2 or later", 1)
 open(rt, "w", encoding="utf-8", newline="").write(txt)
 
@@ -174,6 +193,8 @@ for root, _, files in os.walk(os.path.join(tmp, FOLDER)):
 print("recoloured images:", changed)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import studio_art  # noqa: E402
+import studio_toolbar
+print("toolbar icons:", studio_toolbar.apply_toolbar(os.path.join(tmp, FOLDER)))
 print("redrawn images:", studio_art.apply(os.path.join(tmp, FOLDER)) + studio_art.apply_transport(os.path.join(tmp, FOLDER))
       + studio_art.apply_badges(os.path.join(tmp, FOLDER)) + studio_art.apply_layout_art(os.path.join(tmp, FOLDER)))
 
