@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""orOS Studio theme for REAPER 2.2.0 (2026-12-07): the look of orOS Studio, built on REAPER's Default 7.0 theme.
+"""orOS Studio theme for REAPER 2.3.0 (2026-12-07): the look of orOS Studio, built on REAPER's Default 7.0 theme.
 Usage: python3 build_theme.py <Default_7.0.ReaperThemeZip> <out.ReaperThemeZip>
 Copies the Default 7.0 theme (Cockos, LGPL v2 or later), sets orOS Studio's palette (.ReaperTheme colours and the
 colour defaults of rtconfig's define_parameter lines), redraws buttons, faders, knobs and badges (studio_art.py) and
 adds Studio layouts for the track panel, mixer, master and transport (studio_*.walter). Default 7's layouts A/B/C stay.
 
 Changelog
+  2.3.0 (2026-12-07) MIDI editor like Studio's piano roll (keys #ededed/#26262a, row shading, key separators, panel
+        ruler, beat lines a little brighter); resize grip in the accent colour. Dialogs stay light like
+        Default 6/7, since REAPER cannot recolour native Windows labels.
   2.2.0 (2026-12-07) Meters in Studio's colours: green #33d17a, yellow #f6d32d, clip red #e01b24 (meter_strip_* colour
         maps were the Default teal recoloured to blue). Found in the real-project test.
   2.1.0 (2026-12-07) Main toolbar icons as orOS Studio buttons (studio_toolbar.py): Studio's line icons, dark
@@ -55,9 +58,16 @@ COLOURS = {
     "col_tr1_bg": "#202022", "col_tr2_bg": BG, "selcol_tr1_bg": SELBG, "selcol_tr2_bg": "#232c3a",
     "col_tr1_divline": PANEL, "col_tr2_divline": PANEL, "col_cursor": TEXT,
     "col_vutop": YELLOW, "col_vumid": GREEN, "col_vubot": GREEN2, "col_vuclip": REC, "col_vuintcol": BG, "col_vuind1": BG,
-    "midi_trackbg1": BGD, "midi_trackbg2": "#1f1f21", "midi_trackbg_outer1": BG, "midi_trackbg_outer2": BG,
-    "midioct": PANEL, "midi_inline_trackbg1": BGD, "midi_inline_trackbg2": "#1f1f21", "midioct_inline": PANEL,
-    "midi_rulerbg": BGD, "midi_rulerfg": DIM, "midi_leftbg": PANEL, "midi_selpitch1": SELBG, "midi_selpitch2": "#2a364a",
+    # MIDI editor like Studio's piano roll (2.3.0): natural rows = bg, sharp rows = text 7% on bg, keys #ededed/#26262a
+    "midi_trackbg1": BG, "midi_trackbg2": "#2c2c2c", "midi_trackbg_outer1": "#151515", "midi_trackbg_outer2": "#1f1f1f",
+    "midioct": BORDER, "midi_inline_trackbg1": BG, "midi_inline_trackbg2": "#2c2c2c", "midioct_inline": BORDER,
+    "midi_rulerbg": PANEL, "midi_rulerfg": DIM, "midi_leftbg": PANEL,
+    "midi_pkey1": "#ededed", "midi_pkey2": "#26262a", "midi_pkey3": "#c2c2c2",
+    "midi_grid1": TEXT, "midi_grid2": TEXT, "midi_grid3": TEXT,
+    "midi_ccbut": BORDER, "midi_ccbut_text": DIM, "midi_ccbut_arrow": DIM,
+    # dialogs stay light like Default 6/7: on Windows REAPER cannot recolour native labels, so dark dialogs leave
+    # black labels on a dark background (checked on screen in the routing window). Lists inside them are dark (genlist_*).
+    "col_main_resize2": ACCENT, "midi_selpitch1": SELBG, "midi_selpitch2": "#2a364a",
     "midi_endpt": ACCENT, "midi_editcurs": ACCENT, "midi_ofsnsel": ACCENT,
     "midieditorlist_bg": BG, "midieditorlist_fg": TEXT, "midieditorlist_grid": PANEL, "midieditorlist_selbg": ACCENT,
     "midieditorlist_selfg": TEXT, "midieditorlist_seliabg": BORDER, "midieditorlist_seliafg": TEXT,
@@ -72,6 +82,13 @@ COLOURS = {
 PARAMS = {  # rtconfig define_parameter defaults (R G B)
     "tcpBgCol": (42, 42, 46), "masterTcpBgCol": (50, 50, 55), "envcpBgCol": (35, 34, 37),
     "mcpBgCol": (42, 42, 46), "masterMcpBgCol": (50, 50, 55), "transBgCol": (35, 34, 37), "transStatusCol": (27, 27, 27),
+}
+
+
+# Raw values: blend modes that are not plain colours. MIDI grid blend = 0x20000 | alpha << 8,
+# alpha 0..255; Default 7's light/dark line scheme kept, beats a little brighter (checked on screen).
+RAW = {
+    "midi_griddm1": 0x20000 | (22 << 8), "midi_griddm2": 0x20000 | (40 << 8), "midi_griddm3": 0x20000 | (22 << 8),
 }
 
 
@@ -91,10 +108,12 @@ for l in open(theme_in, encoding="utf-8", newline="").read().splitlines():
     k, sep, v = l.partition("=")
     if sep and k in COLOURS:
         l = f"{k}={bgr(COLOURS[k])}"; seen.add(k)
+    elif sep and k in RAW:
+        l = f"{k}={RAW[k]}"; seen.add(k)
     elif k == "ui_img":
         l = f"ui_img={FOLDER}"
     lines.append(l)
-missing = set(COLOURS) - seen
+missing = (set(COLOURS) | set(RAW)) - seen
 assert not missing, missing
 os.remove(theme_in)
 open(os.path.join(tmp, NAME + ".ReaperTheme"), "w", encoding="utf-8", newline="\r\n").write("\n".join(lines) + "\n")
