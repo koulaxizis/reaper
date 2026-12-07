@@ -100,7 +100,7 @@ Contents:
 - 1 FX testing template *(suggested [audio file](https://freesound.org/people/acclivity/sounds/24096/) to play with)* 
  
 **Themes**
- - orOS Studio: the look of orOS Studio for REAPER 7 (palette, flat controls, Studio layouts for tracks, mixer, master and transport), with two actions
+ - orOS Studio: the look of orOS Studio for REAPER 7 (palette, flat controls, Studio toolbar icons, Studio layouts for tracks, mixer, master and transport at 100/150/200 %), with two actions
 
 **RPL Files**
  - 1175 Compressor

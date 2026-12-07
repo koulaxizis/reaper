@@ -1,5 +1,5 @@
 -- @description orOS Studio: colour tracks with orOS Studio track colours
--- @version 2.0.0
+-- @version 2.1.0
 -- @author Christos Koulaxizis (orOS Studio theme)
 -- @about
 --   Gives the selected tracks (or, with none selected, every track) orOS Studio's eight track colours
@@ -7,12 +7,24 @@
 --   colour. Tracks also get Studio's lane height (84 px, scaled to REAPER's UI scale).
 --   One undo step.
 -- @changelog
+--   2.1.0 (2026-12-07) Lane height follows REAPER's UI scale (84 px × scale), so Studio rows show at 150/200 %.
 --   2.0.0 (2026-12-07) Part of the orOS Studio theme (renamed from NULL Studio).
 --   1.1.0 (2026-12-07) Studio lane height (84 px) for the tracks.
 --   1.0.0 (2026-12-07) First version.
 
 local r = reaper
 local LANE_H = 84
+
+-- REAPER's «Scale UI elements» factor (Preferences › General › Advanced UI/system tweaks); 1 when unset
+local function ui_scale()
+  if r.get_config_var_string then
+    local ok, v = r.get_config_var_string("uiscale")
+    local s = ok and tonumber(v)
+    if s and s >= 0.3 and s <= 3 then return s end
+  end
+  return 1
+end
+local height = math.floor(LANE_H * ui_scale() + 0.5)
 local PALETTE = { "#e06c75", "#ecc75f", "#87cf3e", "#4fc4cf", "#6d4aff", "#e09ecf", "#f28c5a", "#9aa4b0" }
 
 local function native(hex)
@@ -39,7 +51,7 @@ for _, tr in ipairs(tracks) do
     k = k + 1
   end
   r.SetMediaTrackInfo_Value(tr, "I_CUSTOMCOLOR", col)
-  r.SetMediaTrackInfo_Value(tr, "I_HEIGHTOVERRIDE", LANE_H)
+  r.SetMediaTrackInfo_Value(tr, "I_HEIGHTOVERRIDE", height)
   local fd = r.GetMediaTrackInfo_Value(tr, "I_FOLDERDEPTH")
   if fd == 1 then
     if depth == 0 then folder_col = col end
