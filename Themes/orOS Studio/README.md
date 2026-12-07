@@ -1,6 +1,6 @@
 # orOS Studio theme for REAPER
 
-**Version 2.1.0 · 2026-12-07 · REAPER 7 (tested on 7.86, Windows; macOS and Linux use the same theme files)**
+**Version 2.2.0 · 2026-12-07 · REAPER 7 (tested on 7.86, Windows; macOS and Linux use the same theme files)**
 
 This theme gives REAPER the look of **orOS Studio**, the DAW in [orOS](https://useoros.online). It is built on REAPER's own Default 7.0 theme, so it stays as stable and complete as Default 7. The changes are the colours, the controls and the layouts of orOS Studio.
 
@@ -12,6 +12,7 @@ This theme gives REAPER the look of **orOS Studio**, the DAW in [orOS](https://u
 - orOS Studio's palette, with backgrounds `#1b1b1b`, panels `#2a2a2e` and borders `#3a3a3f`.
 - The accent is blue `#3584e4`, recording is red `#e01b24`, and meters run from green `#33d17a` to yellow `#f6d32d`.
 - In 342 images, Default 7's teal accent becomes Studio's blue, with the shading kept.
+- Meters use Studio's colours: green, then yellow, with clips in Studio red.
 
 **Controls**
 - Flat M / S / R / FX buttons: mute on is orange `#c64600`, solo on is amber `#e5a50a`.
@@ -59,7 +60,7 @@ This theme gives REAPER the look of **orOS Studio**, the DAW in [orOS](https://u
 1. Close any theme dialogs in REAPER.
 2. Run **`install.cmd`**. It needs no admin rights and only copies files:
    - `orOS Studio.ReaperThemeZip` goes to `%APPDATA%\REAPER\ColorThemes\`.
-   - The two actions go to `%APPDATA%\REAPER\Scripts\orOS Studio\`.
+   - The three actions go to `%APPDATA%\REAPER\Scripts\orOS Studio\`.
 3. In REAPER, choose **Options › Themes › orOS Studio**.
 4. Load the actions; see below.
 
@@ -77,7 +78,7 @@ This theme gives REAPER the look of **orOS Studio**, the DAW in [orOS](https://u
 
 1. In REAPER, open **Options › Show REAPER resource path in explorer/finder**.
 2. Copy `orOS Studio.ReaperThemeZip` into the `ColorThemes` folder.
-3. Copy the two `.lua` files from `Scripts` into `Scripts/orOS Studio` (create the folder).
+3. Copy the three `.lua` files from `Scripts` into `Scripts/orOS Studio` (create the folder).
 4. Choose **Options › Themes › orOS Studio**.
 
 To make it the default theme, keep it selected. REAPER remembers the last theme you chose.
@@ -86,23 +87,24 @@ To make it the default theme, keep it selected. REAPER remembers the last theme 
 
 1. Open **Actions › Show action list…**.
 2. Click **New action… › Load ReaScript…**.
-3. Pick the two files in `Scripts/orOS Studio`.
+3. Pick the three files in `Scripts/orOS Studio`.
 
 They then appear in the list as `Script: orOS Studio - …`. You can give them a shortcut (**Add…**) or a toolbar button.
 
 ## Actions
 
-Both actions work on the selected tracks. With no tracks selected, they work on every track. Each one is a single undo step.
+All three actions work on the selected tracks. With no tracks selected, they work on every track. Each one is a single undo step.
 
 | Action | What it does |
 |---|---|
 | **orOS Studio - colour tracks** | Gives tracks orOS Studio's eight track colours in turn (`#e06c75 #ecc75f #87cf3e #4fc4cf #6d4aff #e09ecf #f28c5a #9aa4b0`) and Studio's track height (84 px, multiplied by REAPER's UI scale). Tracks inside a folder take the folder's colour. Items then take the track colour, as clips do in Studio. |
+| **orOS Studio - restore track heights** | Puts back the track heights that *colour tracks* changed. REAPER's Ctrl+Z undoes the colours but not track heights, so *colour tracks* keeps each track's previous height in REAPER's own settings (by track, outside the undo history), and it still works after Ctrl+Z. Tracks it never changed are left alone. |
 | **orOS Studio - Studio layout on tracks** | Clears the layout a project saved for its tracks, so they follow the theme's default «Studio» layout. Use it on old projects whose tracks were set to layout A, B or C. |
 
 ## Notes on older projects
 
 - **Layout:** tracks without a layout of their own open in the Studio layout straight away. Tracks with layout A, B or C keep it until you run *Studio layout on tracks*.
-- **Track height:** each project saves its own track heights, so old projects keep theirs. *Colour tracks* sets Studio's height.
+- **Track height:** each project saves its own track heights, so old projects keep theirs. *Colour tracks* sets Studio's height, and *restore track heights* puts the old ones back.
 - **Track panel width:** the width of the track panel in the arrange view is a REAPER setting, not part of the theme. Drag the divider to change it.
 - **Item tinting:** how strongly items take the track colour is set in REAPER's Preferences (Appearance › Media item), not in the theme.
 
@@ -110,7 +112,7 @@ Both actions work on the selected tracks. With no tracks selected, they work on 
 
 1. Choose another theme in **Options › Themes**.
 2. Delete `ColorThemes/orOS Studio.ReaperThemeZip` and the `Scripts/orOS Studio` folder.
-3. In the action list, select the two actions and click **Delete**.
+3. In the action list, select the three actions and click **Delete**.
 
 ## Building from source
 
@@ -141,6 +143,9 @@ The build needs Python 3.10+, Pillow, NumPy and `rsvg-convert` (librsvg). Button
 
 ## Changelog
 
+- **2.2.0 (2026-12-07):** from the first test on a real project (all other steps passed, no dropouts).
+  - Meters in Studio's colours.
+  - New action *restore track heights*, because Ctrl+Z does not undo track heights.
 - **2.1.0 (2026-12-07):**
   - Main toolbar icons as orOS Studio buttons.
   - Fixed: at 150% and 200%, REAPER switched to Default's A layout; the Studio layouts now apply at every scale.

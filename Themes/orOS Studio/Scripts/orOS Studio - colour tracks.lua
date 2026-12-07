@@ -1,12 +1,15 @@
 -- @description orOS Studio: colour tracks with orOS Studio track colours
--- @version 2.1.0
+-- @version 2.2.0
 -- @author Christos Koulaxizis (orOS Studio theme)
 -- @about
 --   Gives the selected tracks (or, with none selected, every track) orOS Studio's eight track colours
 --   in turn, so items take the colour as clips do in Studio. Folder children follow their folder's
---   colour. Tracks also get Studio's lane height (84 px, scaled to REAPER's UI scale).
+--   colour. Tracks also get Studio's lane height (84 px, scaled to REAPER's UI scale). REAPER's undo
+--   does not cover track heights, so each track's previous height is kept in REAPER's ExtState (by track GUID) and
+--   «orOS Studio - restore track heights» puts it back.
 --   One undo step.
 -- @changelog
+--   2.2.0 (2026-12-07) Keeps each track's previous height for «restore track heights» (Ctrl+Z does not undo heights).
 --   2.1.0 (2026-12-07) Lane height follows REAPER's UI scale (84 px × scale), so Studio rows show at 150/200 %.
 --   2.0.0 (2026-12-07) Part of the orOS Studio theme (renamed from NULL Studio).
 --   1.1.0 (2026-12-07) Studio lane height (84 px) for the tracks.
@@ -14,6 +17,7 @@
 
 local r = reaper
 local LANE_H = 84
+local SECTION = "orOS Studio previous track heights"
 
 -- REAPER's «Scale UI elements» factor (Preferences › General › Advanced UI/system tweaks); 1 when unset
 local function ui_scale()
@@ -51,6 +55,13 @@ for _, tr in ipairs(tracks) do
     k = k + 1
   end
   r.SetMediaTrackInfo_Value(tr, "I_CUSTOMCOLOR", col)
+  -- remember the height before the first change only, so running it twice keeps the original.
+  -- Kept in REAPER's ExtState (by track GUID), not in the project, so Ctrl+Z cannot erase it.
+  local guid = r.GetTrackGUID(tr)
+  if r.GetExtState(SECTION, guid) == "" then
+    local prev = math.floor(r.GetMediaTrackInfo_Value(tr, "I_HEIGHTOVERRIDE"))
+    r.SetExtState(SECTION, guid, tostring(prev), true)
+  end
   r.SetMediaTrackInfo_Value(tr, "I_HEIGHTOVERRIDE", height)
   local fd = r.GetMediaTrackInfo_Value(tr, "I_FOLDERDEPTH")
   if fd == 1 then

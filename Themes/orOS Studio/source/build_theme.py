@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""orOS Studio theme for REAPER 2.1.0 (2026-12-07): the look of orOS Studio, built on REAPER's Default 7.0 theme.
+"""orOS Studio theme for REAPER 2.2.0 (2026-12-07): the look of orOS Studio, built on REAPER's Default 7.0 theme.
 Usage: python3 build_theme.py <Default_7.0.ReaperThemeZip> <out.ReaperThemeZip>
 Copies the Default 7.0 theme (Cockos, LGPL v2 or later), sets orOS Studio's palette (.ReaperTheme colours and the
 colour defaults of rtconfig's define_parameter lines), redraws buttons, faders, knobs and badges (studio_art.py) and
 adds Studio layouts for the track panel, mixer, master and transport (studio_*.walter). Default 7's layouts A/B/C stay.
 
 Changelog
+  2.2.0 (2026-12-07) Meters in Studio's colours: green #33d17a, yellow #f6d32d, clip red #e01b24 (meter_strip_* colour
+        maps were the Default teal recoloured to blue). Found in the real-project test.
   2.1.0 (2026-12-07) Main toolbar icons as orOS Studio buttons (studio_toolbar.py): Studio's line icons, dark
         button with border, blue «on» state; 43 images at 100/150/200 %.
         Fix: at 150 % and 200 % REAPER switched tracks, mixer and master to Default's A layout (layout_dpi_translate);
@@ -196,7 +198,8 @@ import studio_art  # noqa: E402
 import studio_toolbar
 print("toolbar icons:", studio_toolbar.apply_toolbar(os.path.join(tmp, FOLDER)))
 print("redrawn images:", studio_art.apply(os.path.join(tmp, FOLDER)) + studio_art.apply_transport(os.path.join(tmp, FOLDER))
-      + studio_art.apply_badges(os.path.join(tmp, FOLDER)) + studio_art.apply_layout_art(os.path.join(tmp, FOLDER)))
+      + studio_art.apply_badges(os.path.join(tmp, FOLDER)) + studio_art.apply_layout_art(os.path.join(tmp, FOLDER))
+      + studio_art.apply_meters(os.path.join(tmp, FOLDER)))
 
 if os.path.exists(OUT):
     os.remove(OUT)
