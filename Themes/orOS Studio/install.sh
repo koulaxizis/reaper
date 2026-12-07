@@ -1,5 +1,5 @@
 #!/bin/sh
-# orOS Studio theme for REAPER 2.1.0 - installer for macOS and Linux (copies files only, needs no sudo)
+# orOS Studio theme for REAPER 2.2.0 - installer for macOS and Linux (copies files only, needs no sudo)
 # Usage: sh install.sh                                   (default REAPER resource folder)
 #        sh install.sh "/path/to/REAPER resource folder"  (portable REAPER)
 set -e
@@ -23,8 +23,8 @@ cp -f "$HERE/Scripts/"*.lua "$RP/Scripts/orOS Studio/"
 echo
 echo "Installed:"
 echo "  $RP/ColorThemes/orOS Studio.ReaperThemeZip"
-echo "  $RP/Scripts/orOS Studio/ (2 actions)"
+echo "  $RP/Scripts/orOS Studio/ (3 actions)"
 echo
 echo "Next, in REAPER:"
 echo "  1. Options > Themes > orOS Studio"
-echo "  2. Actions > Show action list > New action > Load ReaScript, pick the two files in Scripts/orOS Studio"
+echo "  2. Actions > Show action list > New action > Load ReaScript, pick the three files in Scripts/orOS Studio"

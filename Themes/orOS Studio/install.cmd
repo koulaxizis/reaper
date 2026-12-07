@@ -1,5 +1,5 @@
 @echo off
-rem orOS Studio theme for REAPER 2.1.0 - installer (copies files only, needs no admin rights)
+rem orOS Studio theme for REAPER 2.2.0 - installer (copies files only, needs no admin rights)
 rem Copies the theme to %APPDATA%\REAPER\ColorThemes and the actions to %APPDATA%\REAPER\Scripts\orOS Studio.
 setlocal
 set "HERE=%~dp0"
@@ -17,11 +17,11 @@ copy /Y "%HERE%Scripts\*.lua" "%RP%\Scripts\orOS Studio\" >nul || goto fail
 echo.
 echo Installed:
 echo   %RP%\ColorThemes\orOS Studio.ReaperThemeZip
-echo   %RP%\Scripts\orOS Studio\ (2 actions)
+echo   %RP%\Scripts\orOS Studio\ (3 actions)
 echo.
 echo Next, in REAPER:
 echo   1. Options ^> Themes ^> orOS Studio
-echo   2. Actions ^> Show action list ^> New action ^> Load ReaScript, pick the two files in Scripts\orOS Studio
+echo   2. Actions ^> Show action list ^> New action ^> Load ReaScript, pick the three files in Scripts\orOS Studio
 echo.
 pause
 exit /b 0

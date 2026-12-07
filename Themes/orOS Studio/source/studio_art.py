@@ -469,3 +469,41 @@ def apply_layout_art(folder):
             redraw_track_line(p)
             done += 1
     return done
+
+
+# ---- 2.1.1: meters in orOS Studio's colours (green #33d17a → yellow #f6d32d, clip in Studio red) --------------
+
+METER_MAP = {
+    (0, 114, 254): (51, 209, 122), (0, 115, 255): (51, 209, 122),   # lit low (peak)
+    (42, 99, 168): (36, 140, 82),                                   # lit low (RMS)
+    (254, 64, 0): (246, 211, 45), (255, 245, 0): (246, 211, 45),    # lit mid
+    (254, 0, 76): (224, 27, 36), (255, 248, 66): (224, 27, 36),     # lit top / clip
+    (64, 40, 32): (58, 52, 30), (82, 42, 35): (58, 52, 30),         # unlit mid
+    (110, 50, 68): (70, 36, 38), (110, 108, 50): (70, 36, 38),      # unlit top
+}
+
+
+def recolour_meter_strip(path):
+    """meter_strip_* are colour maps (4-pixel groups), so swap exact colours only."""
+    im = Image.open(path).convert("RGBA")
+    px = im.load()
+    n = 0
+    for y in range(im.size[1]):
+        for x in range(im.size[0]):
+            r, g, b, a = px[x, y]
+            new = METER_MAP.get((r, g, b))
+            if new:
+                px[x, y] = new + (a,)
+                n += 1
+    im.save(path)
+    return n > 0
+
+
+def apply_meters(folder):
+    done = 0
+    for sub in ("", "150", "200"):
+        for name in ("meter_strip_v", "meter_strip_h", "meter_strip_v_rms", "meter_strip_h_rms"):
+            p = os.path.join(folder, sub, name + ".png")
+            if os.path.exists(p) and recolour_meter_strip(p):
+                done += 1
+    return done
