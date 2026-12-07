@@ -61,6 +61,14 @@ Instructions:
 
 ---
 
+**For the orOS Studio theme** ~ see its own [README](https://github.com/koulaxizis/reaper/blob/master/Themes/orOS%20Studio/README.md)
+
+ ![](https://github.com/koulaxizis/reaper/blob/master/Images/Win.png) Run `Themes/orOS Studio/install.cmd`, then choose Options › Themes › orOS Studio
+
+ ![](https://github.com/koulaxizis/reaper/blob/master/Images/Tux.png) Run `sh "Themes/orOS Studio/install.sh"` (Linux and macOS), then choose Options › Themes › orOS Studio
+
+---
+
 **Windows Tip:** Quick access your `AppData` directory: Open "Run" and type: %AppData%
 
 **GNU/Linux Tip:** To view your `.config` folder, enter your Home folder and press <Ctrl+h>
@@ -91,6 +99,9 @@ Contents:
 - 3 project templates
 - 1 FX testing template *(suggested [audio file](https://freesound.org/people/acclivity/sounds/24096/) to play with)* 
  
+**Themes**
+ - orOS Studio: the look of orOS Studio for REAPER 7 (palette, flat controls, Studio layouts for tracks, mixer, master and transport), with two actions
+
 **RPL Files**
  - 1175 Compressor
  - Bass Manager/Booster

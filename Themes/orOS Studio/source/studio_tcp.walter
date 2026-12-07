@@ -1,0 +1,85 @@
+
+;-- orOS STUDIO: track panel in orOS Studio's layout (orOS Studio 2.0.0, 2026-12-07) --
+; Row 1: colour strip, index, name, meter at the right edge.
+; Row 2: M S R FX A.   Row 3: volume fader across, pan knob at the right.
+; Below 56 px the fader row hides, below 32 px the button row.
+
+macro drawStudioTcp Scale
+clear tcp.*
+set Scale                    [Scale Scale Scale Scale Scale Scale Scale Scale]
+set tcp.size                 * Scale [300 100 40]
+set sRow2                    * Scale 32
+set sRow3                    * Scale 56
+set sNameW                   - w * Scale 48
+set sVolW                    - w * Scale 70
+set sPanX                    - w * Scale 40
+set sMeterX                  - w * Scale 12
+set sMeterH                  - h * Scale 12
+
+custom tcp.custom.sDiv
+set tcp.custom.sDiv          + [0 h w] [0 -1 0 1]
+set tcp.custom.sDiv.color    [0 0 0 0 27 27 27 255]
+custom tcp.custom.sStrip
+set tcp.custom.sStrip        + [0 0 0 h] * Scale [0 0 4 0]
+set tcp.custom.sStrip.color  ?trackcolor_valid [0 0 0 0 trackcolor_r trackcolor_g trackcolor_b 255] [0 0 0 0 58 58 63 255]
+; drawn last-declared = underneath, so the panel background comes after the strip
+custom tcp.custom.sBg
+set tcp.custom.sBg           [0 0 w h]
+set tcp.custom.sBg.color     ?track_selected [0 0 0 0 38 48 63 255] [0 0 0 0 42 42 46 255]
+
+set tcp.trackidx             * Scale [6 6 20 20]
+set tcp.trackidx.margin      * Scale [0 0 0 0 0.5]
+set tcp.trackidx.color       [168 168 172]
+set tcp.label                + [0 0 sNameW] * Scale [28 6 0 20]
+set tcp.label.margin         * Scale [4 0 2 0]
+set tcp.label.color          ?recarm [255 120 120] [255 255 255]
+set tcp.meter                + [sMeterX 0 0 sMeterH] * Scale [0 6 6 0]
+
+set tcp.mute                 h<sRow2{0} [0] * Scale [28 32 20 20]
+set tcp.solo                 h<sRow2{0} [0] * Scale [52 32 20 20]
+set tcp.recarm               h<sRow2{0} [0] * Scale [74 30 24 24]
+set tcp.fx                   h<sRow2{0} [0] * Scale [102 32 20 20]
+set tcp.fxbyp                h<sRow2{0} [0] * Scale [122 32 16 20]
+set tcp.env                  h<sRow2{0} [0] * Scale [138 32 40 20]
+set tcp.foldercomp           h<sRow2{0} [0] * Scale [6 32 20 18]
+set tcp.folder               h<sRow3{0} [0] * Scale [6 58 20 14]
+
+set tcp.volume               h<sRow3{0} [0] + [0 0 sVolW] * Scale [28 58 0 20]
+set tcp.volume.fadermode     [0]
+set tcp.pan                  h<sRow3{0} [0] + [sPanX] * Scale [0 58 20 20]
+set tcp.pan.fadermode        [1]
+endmacro
+
+;-- orOS STUDIO: master track panel --
+macro drawStudioMasterTcp Scale
+clear master.tcp.*
+set Scale                    [Scale Scale Scale Scale Scale Scale Scale Scale]
+set master.tcp.size          * Scale [300 100 40]
+set smRow2                   * Scale 32
+set smVolW                   - w * Scale 70
+set smPanX                   - w * Scale 40
+set smMeterX                 - w * Scale 12
+set smMeterH                 - h * Scale 12
+custom master.tcp.custom.sStrip
+set master.tcp.custom.sStrip + [0 0 0 h] * Scale [0 0 4 0]
+set master.tcp.custom.sStrip.color [0 0 0 0 53 132 228 255]
+; drawn last-declared = underneath, so the panel background comes after the strip
+custom master.tcp.custom.sBg
+set master.tcp.custom.sBg    [0 0 w h]
+set master.tcp.custom.sBg.color [0 0 0 0 50 50 55 255]
+set master.tcp.label         * Scale [10 6 70 20]
+set master.tcp.label.margin  * Scale [2 0 2 0]
+set master.tcp.label.color   [255 255 255]
+set master.tcp.mute          * Scale [84 6 20 20]
+set master.tcp.solo          * Scale [108 6 20 20]
+set master.tcp.mono          * Scale [132 6 40 20]
+set master.tcp.fx            * Scale [176 6 20 20]
+set master.tcp.fxbyp         * Scale [196 6 16 20]
+set master.tcp.io            * Scale [216 6 20 20]
+set master.tcp.env           * Scale [240 6 20 20]
+set master.tcp.meter         + [smMeterX 0 0 smMeterH] * Scale [0 6 6 0]
+set master.tcp.volume        h<smRow2{0} [0] + [0 0 smVolW] * Scale [10 32 0 20]
+set master.tcp.volume.fadermode [0]
+set master.tcp.pan           h<smRow2{0} [0] + [smPanX] * Scale [0 32 20 20]
+set master.tcp.pan.fadermode [1]
+endmacro

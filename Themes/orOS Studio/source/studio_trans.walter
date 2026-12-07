@@ -1,0 +1,54 @@
+
+;-- orOS STUDIO: transport bar in orOS Studio's layout --
+; Buttons on the left, time display centred in a dark box, selection, automation, tempo, signature and rate on the right.
+
+macro drawStudioTrans Scale
+clear trans.*
+set Scale                    [Scale Scale Scale Scale Scale Scale Scale Scale]
+set trans.size               * Scale [1000 44]
+set trans.size.minmax        * Scale [400 36 4000 144]
+set trans.size.dockedheight  * Scale [44]
+
+set trans.rew                * Scale [8 7 30 30]
+set trans.fwd                * Scale [40 7 30 30]
+set trans.rec                * Scale [76 7 30 30]
+set trans.play               * Scale [108 7 30 30]
+set trans.repeat             * Scale [140 7 30 30]
+set trans.stop               * Scale [172 7 30 30]
+set trans.pause              * Scale [204 7 30 30]
+
+set tCx                      / [w] 2
+set tNarrow                  * Scale 900
+set trans.status             w<tNarrow{0} * Scale [246 5 300 34] + [tCx] * Scale [-170 5 340 34]
+set trans.status.margin      * Scale [10 0 10 0]
+set trans.status.color       [255 255 255 255 27 27 27 255]
+
+set tWide                    * Scale 1250
+set trans.sel                w<tWide{0} [0] + [w] * Scale [-520 8 220 28]
+set trans.sel.color          [168 168 172]
+set trans.sel.margin         [0 0 0 0 0]
+set trans.automode           + [w] * Scale [-292 4 58 36]
+set trans.bpm.tap            + [w] * Scale [-226 4 60 18]
+set trans.bpm.tap.color      [168 168 172]
+set trans.bpm.tap.margin     [0 0 0 0 0.5]
+set trans.bpm.edit           + [w] * Scale [-226 22 60 18]
+set trans.bpm.edit.color     [255 255 255]
+set trans.bpm.edit.margin    [0 0 0 0 0.5]
+set trans.timebase           + [w] * Scale [-164 4 16 36]
+set trans.curtimesig         + [w] * Scale [-144 4 40 36]
+set trans.curtimesig.color   [255 255 255]
+set trans.rate.fader         + [w] * Scale [-98 8 28 28]
+set trans.rate.fader.fadermode [1]
+set trans.rate.fader.color   [255 255 255 255]
+set trans.rate               + [w] * Scale [-66 4 60 36]
+set trans.rate.margin        [0 0 0 0 0]
+set trans.rate.color         [168 168 172]
+
+custom trans.custom.sDiv
+set trans.custom.sDiv        + [0 0 w] [0 0 0 1]
+set trans.custom.sDiv.color  [0 0 0 0 58 58 63 255]
+custom trans.custom.sBg
+set trans.custom.sBg         [0 0 w h]
+set trans.custom.sBg.color   [0 0 0 0 42 42 46 255]
+endmacro
+
