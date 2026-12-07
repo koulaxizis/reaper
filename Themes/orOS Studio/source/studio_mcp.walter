@@ -1,0 +1,84 @@
+
+;-- orOS STUDIO: mixer strip in orOS Studio's layout (orOS Studio 2.0.0, 2026-12-07) --
+; Pan on top, M S R, fader + meter, FX IO A, name, index, colour strip at the foot.
+
+macro drawStudioMcp Scale
+clear mcp.*
+set Scale                    [Scale Scale Scale Scale Scale Scale Scale Scale]
+set mcp.size                 * Scale [84 360 0 240]
+set mFootY                   - h * Scale 74
+set mVolH                    - h * Scale 140
+set mNameY                   - h * Scale 48
+set mIdxY                    - h * Scale 24
+set mStripY                  - h * Scale 4
+
+custom mcp.custom.sDiv
+set mcp.custom.sDiv          + [w 0 0 h] [-1 0 1 0]
+set mcp.custom.sDiv.color    [0 0 0 0 27 27 27 255]
+custom mcp.custom.sStrip
+set mcp.custom.sStrip        + [0 mStripY w] * Scale [0 0 0 4]
+set mcp.custom.sStrip.color  ?trackcolor_valid [0 0 0 0 trackcolor_r trackcolor_g trackcolor_b 255] [0 0 0 0 58 58 63 255]
+; drawn last-declared = underneath, so the panel background comes after the strip
+custom mcp.custom.sBg
+set mcp.custom.sBg           [0 0 w h]
+set mcp.custom.sBg.color     ?track_selected [0 0 0 0 38 48 63 255] [0 0 0 0 42 42 46 255]
+
+set mcp.pan                  * Scale [30 6 24 24]
+set mcp.pan.fadermode        [1]
+set mcp.mute                 * Scale [8 36 20 20]
+set mcp.solo                 * Scale [32 36 20 20]
+set mcp.recarm               * Scale [54 34 24 24]
+set mcp.volume               + [0 0 0 mVolH] * Scale [10 64 30 0]
+set mcp.meter                + [0 0 0 mVolH] * Scale [46 64 30 0]
+set mcp.fx                   + [0 mFootY] * Scale [8 0 20 20]
+set mcp.io                   + [0 mFootY] * Scale [32 0 20 20]
+set mcp.env                  + [0 mFootY] * Scale [56 0 20 20]
+set mcp.label                + [0 mNameY w] * Scale [0 0 0 22]
+set mcp.label.margin         * [Scale Scale Scale Scale 1] [3 0 3 0 0.5]
+set mcp.label.color          [255 255 255]
+set mcp.trackidx             + [0 mIdxY w] * Scale [0 0 0 18]
+set mcp.trackidx.margin      * [Scale Scale Scale Scale 1] [0 0 0 0 0.5]
+set mcp.trackidx.color       [168 168 172]
+set mcp.folder               + [0 mIdxY] * Scale [4 0 18 18]
+endmacro
+
+
+;-- orOS STUDIO: master strip (mixer) and master track panel in Studio's layout --
+
+macro drawStudioMasterMcp Scale
+clear master.mcp.*
+set Scale                    [Scale Scale Scale Scale Scale Scale Scale Scale]
+set master.mcp.size          * Scale [120 360 0 240]
+set mmFootY                  - h * Scale 74
+set mmVolH                   - h * Scale 140
+set mmNameY                  - h * Scale 48
+set mmStripY                 - h * Scale 4
+custom master.mcp.custom.sDiv
+set master.mcp.custom.sDiv   + [w 0 0 h] [-1 0 1 0]
+set master.mcp.custom.sDiv.color [0 0 0 0 27 27 27 255]
+custom master.mcp.custom.sStrip
+set master.mcp.custom.sStrip + [0 mmStripY w] * Scale [0 0 0 4]
+set master.mcp.custom.sStrip.color [0 0 0 0 53 132 228 255]
+; drawn last-declared = underneath, so the panel background comes after the strip
+custom master.mcp.custom.sBg
+set master.mcp.custom.sBg    [0 0 w h]
+set master.mcp.custom.sBg.color [0 0 0 0 50 50 55 255]
+set master.mcp.pan           * Scale [30 6 24 24]
+set master.mcp.pan.fadermode [1]
+set master.mcp.width         * Scale [58 6 24 24]
+set master.mcp.width.fadermode [1]
+set master.mcp.mute          * Scale [10 36 20 20]
+set master.mcp.solo          * Scale [34 36 20 20]
+set master.mcp.mono          * Scale [58 36 44 20]
+set master.mcp.volume        + [0 0 0 mmVolH] * Scale [10 64 30 0]
+set master.mcp.meter         + [0 0 w mmVolH] * Scale [46 64 -52 0]
+set master.mcp.meter.vu.div  * Scale [1 1]
+set master.mcp.fx            + [0 mmFootY] * Scale [10 0 20 20]
+set master.mcp.fxbyp         + [0 mmFootY] * Scale [30 0 16 20]
+set master.mcp.io            + [0 mmFootY] * Scale [50 0 20 20]
+set master.mcp.env           + [0 mmFootY] * Scale [72 0 20 20]
+set master.mcp.label         + [0 mmNameY w] * Scale [0 0 0 22]
+set master.mcp.label.margin  * [Scale Scale Scale Scale 1] [3 0 3 0 0.5]
+set master.mcp.label.color   [255 255 255]
+endmacro
+
