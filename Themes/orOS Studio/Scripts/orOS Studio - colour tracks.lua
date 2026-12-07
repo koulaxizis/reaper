@@ -1,14 +1,17 @@
 -- @description orOS Studio: colour tracks with orOS Studio track colours
--- @version 2.2.0
+-- @version 2.3.0
 -- @author Christos Koulaxizis (orOS Studio theme)
 -- @about
 --   Gives the selected tracks (or, with none selected, every track) orOS Studio's eight track colours
---   in turn, so items take the colour as clips do in Studio. Folder children follow their folder's
---   colour. Tracks also get Studio's lane height (84 px, scaled to REAPER's UI scale). REAPER's undo
+--   by position in the project, so each track gets its own colour and neighbours never share one
+--   (folder children too); items take the colour as clips do in Studio. Tracks also get Studio's lane height (84 px, scaled to REAPER's UI scale). REAPER's undo
 --   does not cover track heights, so each track's previous height is kept in REAPER's ExtState (by track GUID) and
 --   «orOS Studio - restore track heights» puts it back.
 --   One undo step.
 -- @changelog
+--   2.3.0 (2026-12-07) Each track its own colour, by its position in the project: folder children no longer take
+--         the folder's colour (a folder holding the whole project made every track the same colour), and colouring
+--         a few selected tracks keeps them in step with the rest.
 --   2.2.0 (2026-12-07) Keeps each track's previous height for «restore track heights» (Ctrl+Z does not undo heights).
 --   2.1.0 (2026-12-07) Lane height follows REAPER's UI scale (84 px × scale), so Studio rows show at 150/200 %.
 --   2.0.0 (2026-12-07) Part of the orOS Studio theme (renamed from NULL Studio).
@@ -45,16 +48,10 @@ else
 end
 
 r.Undo_BeginBlock()
-local k, depth, folder_col = 0, 0, nil
 for _, tr in ipairs(tracks) do
-  local col
-  if depth > 0 and folder_col then
-    col = folder_col
-  else
-    col = native(PALETTE[k % #PALETTE + 1])
-    k = k + 1
-  end
-  r.SetMediaTrackInfo_Value(tr, "I_CUSTOMCOLOR", col)
+  -- IP_TRACKNUMBER is the track's 1-based position, so the colour depends on where the track is, not on the selection
+  local pos = math.floor(r.GetMediaTrackInfo_Value(tr, "IP_TRACKNUMBER"))
+  r.SetMediaTrackInfo_Value(tr, "I_CUSTOMCOLOR", native(PALETTE[(pos - 1) % #PALETTE + 1]))
   -- remember the height before the first change only, so running it twice keeps the original.
   -- Kept in REAPER's ExtState (by track GUID), not in the project, so Ctrl+Z cannot erase it.
   local guid = r.GetTrackGUID(tr)
@@ -63,14 +60,6 @@ for _, tr in ipairs(tracks) do
     r.SetExtState(SECTION, guid, tostring(prev), true)
   end
   r.SetMediaTrackInfo_Value(tr, "I_HEIGHTOVERRIDE", height)
-  local fd = r.GetMediaTrackInfo_Value(tr, "I_FOLDERDEPTH")
-  if fd == 1 then
-    if depth == 0 then folder_col = col end
-    depth = depth + 1
-  elseif fd < 0 then
-    depth = math.max(0, depth + fd)
-    if depth == 0 then folder_col = nil end
-  end
 end
 r.Undo_EndBlock("orOS Studio: colour tracks", -1)
 r.TrackList_AdjustWindows(false)

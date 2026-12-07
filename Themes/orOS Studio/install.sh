@@ -23,8 +23,8 @@ cp -f "$HERE/Scripts/"*.lua "$RP/Scripts/orOS Studio/"
 echo
 echo "Installed:"
 echo "  $RP/ColorThemes/orOS Studio.ReaperThemeZip"
-echo "  $RP/Scripts/orOS Studio/ (3 actions)"
+echo "  $RP/Scripts/orOS Studio/ (4 actions)"
 echo
 echo "Next, in REAPER:"
 echo "  1. Options > Themes > orOS Studio"
-echo "  2. Actions > Show action list > New action > Load ReaScript, pick the three files in Scripts/orOS Studio"
+echo "  2. Actions > Show action list > New action > Load ReaScript, pick the four files in Scripts/orOS Studio"
